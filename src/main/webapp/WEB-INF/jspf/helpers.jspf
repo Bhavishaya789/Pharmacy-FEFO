@@ -1,0 +1,15 @@
+<%-- Shared helper for every JSP page: h() makes text safe to print inside HTML. --%>
+<%-- Starts a JSP declaration: code placed here becomes a method of the page class (not run inside --%>
+<%-- each request). --%>
+<%!
+    // User-defined method h(): turns any value into HTML-safe text. Static because it needs no
+    // object.
+    static String h(Object value) {
+        // null becomes an empty string so the page prints nothing instead of the word "null".
+        if (value == null) return "";
+        // Replaces & < > and " with HTML codes, so data from the database can never inject HTML or
+        // scripts (XSS protection).
+        return String.valueOf(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+// Ends the declaration.
+%>

@@ -1,0 +1,29 @@
+<%-- Top bar with the brand and the six tabs. Included by index.jsp. --%>
+<%-- Opens the top navigation bar. --%>
+<header class="topbar">
+  <%-- The logo link; it goes to the dashboard. --%>
+  <a class="brand" href="#dashboard">
+    <%-- The little pill icon made of two coloured halves. --%>
+    <span class="pill"><i></i><i></i></span>
+    <%-- The brand text "Pharmacy FEFO" with FEFO highlighted. --%>
+    <span class="brand-name">Pharmacy <em>FEFO</em></span>
+  </a>
+  <%-- Opens the tab menu. --%>
+  <nav class="tabs" id="tabs">
+    <%-- The sliding highlight behind the active tab (moved by JavaScript). --%>
+    <span class="tab-ind" id="tabInd"></span>
+    <%-- Dashboard tab button; `data-view` tells JavaScript which section to show; `on` marks it as --%>
+    <%-- active. --%>
+    <button data-view="dashboard" class="on">Dashboard</button>
+    <%-- Inventory tab button. --%>
+    <button data-view="inventory">Inventory</button>
+    <%-- Dispense tab button. --%>
+    <button data-view="dispense">Dispense</button>
+    <%-- Expiry tab button. --%>
+    <button data-view="expiry">Expiry</button>
+    <%-- Receive tab button. --%>
+    <button data-view="receive">Receive</button>
+    <%-- Reports tab button. --%>
+    <button data-view="reports">Reports</button>
+  </nav>
+</header>

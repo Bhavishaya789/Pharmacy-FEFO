@@ -1,0 +1,349 @@
+/* Pharmacy FEFO - dark teal / amber theme. No external fonts or libraries. */
+/* `:root` holds CSS variables (named values) that every rule below reuses. */
+:root {
+  /* Variables for the dark background colours and the teal, jade and mint greens. */
+  --ink: #0a1416; --ink2: #0f2023; --teal: #1e5f5b; --jade: #3fa98c; --mint: #bfe8d6;
+  /* Variables for the amber, darker amber and coral (red) accents. */
+  --amber: #f0b354; --amber2: #e89a3c; --coral: #e7704f;
+  /* Variables for the text colour and semi-transparent muted text and border lines. */
+  --text: #f2ede2; --muted: rgba(242,237,226,.6); --line: rgba(242,237,226,.12);
+  /* Variables for the translucent card backgrounds. */
+  --card: rgba(255,255,255,.05); --card2: rgba(255,255,255,.08);
+  /* Variable for the heading font (a serif font that is on every PC). */
+  --serif: Georgia, "Times New Roman", serif;
+  /* Variable for the body font (Segoe UI on Windows). */
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  /* Variable for the monospace font used for numbers and labels. */
+  --mono: Consolas, "SFMono-Regular", monospace;
+}
+* { box-sizing: border-box; }
+/* Anything with the `hidden` attribute is really hidden. */
+[hidden] { display: none !important; }
+/* Makes clicking in-page links scroll smoothly. */
+html { scroll-behavior: smooth; }
+/* Page body: no margin, dark background, light text, body font, comfortable line height, no */
+/* sideways scrolling, smoother text. */
+body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--sans); line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+/* Headings use the serif font, tight spacing and small bottom margin. */
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; margin: 0 0 .4em; line-height: 1.1; }
+/* Size of h1; `clamp` makes it grow and shrink with the screen width. */
+h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+/* Size of h2, also responsive. */
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+/* Size of h3. */
+h3 { font-size: 1.2rem; }
+/* Paragraphs get a bottom margin only. */
+p { margin: 0 0 1em; }
+/* Inline `code` snippets get a monospace font, a faint amber background, amber text and rounded */
+/* corners. */
+code { font-family: var(--mono); font-size: .85em; background: rgba(240,179,84,.13); color: var(--amber); padding: .08em .4em; border-radius: 6px; }
+/* Helper classes: `muted` (greyer text), `small` (smaller text) and `center` (centred with */
+/* spacing). */
+.muted { color: var(--muted); } .small { font-size: .85rem; } .center { text-align: center; margin: 3rem 0 1rem; }
+/* Helper class `mt` adds top margin. */
+.mt { margin-top: 1.6rem; }
+
+/* ---------- animated background ---------- */
+/* `.bg` is a full-screen fixed layer behind everything (z-index -1), clipped at its edges. */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  /* The background is a soft green glow in the top right over the dark base colour. */
+  background: radial-gradient(1000px 600px at 85% -10%, rgba(63,169,140,.16), transparent 60%), var(--ink); }
+/* `.blob` is a round, heavily blurred, semi-transparent shape that slowly moves (animation */
+/* `drift`). */
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; animation: drift 22s ease-in-out infinite alternate; }
+/* Blob 1: size 480px, teal-green, placed top left. */
+.b1 { width: 480px; height: 480px; background: #1e8a78; top: -120px; left: -100px; }
+/* Blob 2: 420px, amber, bottom right, fainter and slower. */
+.b2 { width: 420px; height: 420px; background: #b9812c; bottom: -120px; right: 8%; opacity: .28; animation-duration: 28s; }
+/* Blob 3: 360px, blue, middle right, fainter and slowest. */
+.b3 { width: 360px; height: 360px; background: #2b6f9e; top: 40%; left: 55%; opacity: .22; animation-duration: 34s; }
+/* Keyframes `drift`: moves the blob 90px right, 60px down and enlarges it by 15%. */
+@keyframes drift { to { transform: translate(90px, 60px) scale(1.15); } }
+
+/* ---------- top bar ---------- */
+/* `.topbar` stays at the top while scrolling (sticky), floats above content, is centred and at */
+/* most 1180px wide. */
+.topbar { position: sticky; top: 12px; z-index: 20; margin: 12px auto 0; width: min(1180px, calc(100% - 24px));
+  /* It lays out its children in a row with space between and padding. */
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 10px 20px;
+  /* It has a translucent dark background, a thin border and a pill shape (very round corners). */
+  background: rgba(15,32,35,.6); border: 1px solid var(--line); border-radius: 999px;
+  /* The blur-and-saturate backdrop gives the frosted-glass effect (second line is for Safari). */
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  /* A soft shadow under the bar. */
+  box-shadow: 0 20px 50px -25px rgba(0,0,0,.8); }
+/* `.brand` (logo link): row layout, spacing, no underline, inherits text colour. */
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+/* `.brand-name`: serif font, slightly large, semi-bold, stays on one line. */
+.brand-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; white-space: nowrap; }
+/* The `em` inside the brand name (FEFO) is not italic and is amber. */
+.brand-name em { font-style: normal; color: var(--amber); }
+/* `.pill` icon: 34x16px rounded capsule, rotated, with an amber glow and a smooth rotation */
+/* transition. */
+.pill { width: 34px; height: 16px; border-radius: 10px; overflow: hidden; display: flex; transform: rotate(-35deg); box-shadow: 0 4px 14px rgba(240,179,84,.35); transition: transform .5s; }
+/* Hovering the logo rotates the pill by half a turn. */
+.brand:hover .pill { transform: rotate(145deg); }
+/* First half of the pill is amber and the second half is mint. */
+.pill i:first-child { flex: 1; background: var(--amber); } .pill i:last-child { flex: 1; background: var(--mint); }
+/* `.tabs`: positioned container for the tab buttons, in a row, scrolls sideways on small screens */
+/* with the scrollbar hidden. */
+.tabs { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+/* Tab buttons: transparent, no border, muted text, rounded, clickable, no wrapping; they sit above */
+/* the sliding indicator. */
+.tabs button { position: relative; z-index: 1; background: none; border: 0; color: var(--muted); font: 600 .9rem var(--sans); padding: .6em 1.05em; border-radius: 999px; cursor: pointer; transition: color .25s; white-space: nowrap; }
+/* Hovering a tab brightens the text; the active tab (`on`) gets dark text so it reads on the amber */
+/* indicator. */
+.tabs button:hover { color: var(--text); } .tabs button.on { color: #2a1606; }
+/* `.tab-ind`: the sliding amber highlight; full height of the tab bar, rounded, with a gradient. */
+.tab-ind { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 999px; background: linear-gradient(135deg, var(--amber), var(--amber2));
+  /* It has a glow and animates its position and width with a slightly bouncy curve. */
+  box-shadow: 0 8px 22px -8px rgba(240,179,84,.7); transition: transform .45s cubic-bezier(.3,1.2,.4,1), width .45s cubic-bezier(.3,1.2,.4,1); }
+
+/* `main` is centred, max 1180px wide, with padding and a minimum height so the footer stays low. */
+main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 20px; min-height: 80vh; }
+/* Views are hidden by default; the active one is shown and plays the `viewIn` fade-up animation. */
+.view { display: none; } .view.active { display: block; animation: viewIn .55s cubic-bezier(.2,.8,.2,1); }
+/* Keyframes `viewIn`: start transparent and 18px lower. */
+@keyframes viewIn { from { opacity: 0; transform: translateY(18px); } }
+/* `.foot` (footer): centred, muted, small, with padding. */
+.foot { text-align: center; color: var(--muted); font-size: .82rem; padding: 30px 0 40px; }
+
+/* ---------- hero ---------- */
+/* `.hero`: top and bottom padding and a limited width. */
+.hero { padding: 40px 0 30px; max-width: 820px; }
+/* `.eyebrow`: small uppercase green label in the monospace font with wide letter spacing. */
+.eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: var(--jade); margin-bottom: 1rem; }
+/* `.shine`: text filled with a moving gold gradient (background clipped to the text, text made */
+/* transparent, animated). */
+.shine { background: linear-gradient(100deg, var(--amber) 20%, #fff3d2 45%, var(--amber2) 70%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+/* Keyframes `shine`: slides the gradient sideways to create the shimmer. */
+@keyframes shine { to { background-position: -200% center; } }
+/* `.lead`: larger muted intro paragraph with a limited width. */
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 620px; }
+
+/* ---------- cards & stats ---------- */
+/* `.card`: translucent glass box with a border, rounded corners, blur, and transitions for hover */
+/* effects. */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(8px); transition: transform .3s, border-color .3s, box-shadow .3s; }
+/* `.card.pad`: adds inner padding to a card. */
+.card.pad { padding: 24px; }
+/* Step cards and stat cards hide anything that overflows their rounded corners. */
+.steps .card, .stat { position: relative; overflow: hidden; }
+/* Hovering a card turns its border amber. */
+.card:hover { border-color: rgba(240,179,84,.35); }
+/* `.stats`: responsive grid, as many columns as fit (minimum 165px each), with gaps. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px; margin-bottom: 48px; }
+/* `.stat`: a statistic card with padding, glass look, and the `rise` entrance animation delayed by */
+/* its index `--i`. */
+.stat { padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; animation: rise .7s both; animation-delay: calc(var(--i) * .07s); transition: transform .3s, border-color .3s; }
+/* Hovering a stat lifts it 5px and highlights its border. */
+.stat:hover { transform: translateY(-5px); border-color: rgba(240,179,84,.45); }
+/* `.stat::after`: a blurred coloured circle in the card's corner (colour comes from `--tone`). */
+.stat::after { content: ""; position: absolute; width: 120px; height: 120px; right: -40px; top: -40px; border-radius: 50%; background: var(--tone, var(--jade)); opacity: .16; filter: blur(18px); }
+/* `.stat .label`: small uppercase muted label. */
+.stat .label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+/* `.stat .value`: large serif number. */
+.stat .value { font-family: var(--serif); font-size: 2.3rem; font-weight: 600; margin-top: 4px; }
+/* Colour themes for stats: warn = amber, bad = coral, good = jade. */
+.stat.warn { --tone: var(--amber); } .stat.bad { --tone: var(--coral); } .stat.good { --tone: var(--jade); }
+/* Keyframes `rise`: start transparent and 24px lower. */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+/* `.reveal`: plays the `rise` animation, staggered by `--i`. */
+.reveal { animation: rise .7s both; animation-delay: calc(var(--i, 0) * .09s); }
+/* `.section-head`: row with heading left and note right, wraps on small screens. */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 40px 0 16px; }
+/* Headings inside it have no margin. */
+.section-head h2, .section-head h3 { margin: 0; }
+/* `.sub`: spacing for small headings; `.nomargin` removes margin. */
+.sub { margin: 30px 0 12px; } .nomargin { margin: 0; }
+/* `.page-title`: bottom spacing under each page title. */
+.page-title { margin-bottom: 22px; }
+/* `.steps`: responsive grid of the three explanation cards. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+/* Step cards get padding and lift on hover. */
+.steps .card { padding: 26px; } .steps .card:hover { transform: translateY(-5px); }
+/* `.stepno`: round numbered badge with amber text and a faint amber background. */
+.stepno { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(240,179,84,.16); color: var(--amber); font-family: var(--mono); font-weight: 700; margin-bottom: 12px; }
+
+/* ---------- stock board ---------- */
+/* `.board`: vertical list with gaps. */
+.board { display: grid; gap: 10px; }
+/* `.brow`: one medicine row, a 4-column grid (name, bar, quantity, badge), glass look, entrance */
+/* animation. */
+.brow { display: grid; grid-template-columns: 1.4fr 2fr auto auto; align-items: center; gap: 18px; padding: 14px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; animation: rise .6s both; animation-delay: calc(var(--i) * .05s); transition: transform .25s, border-color .25s; }
+/* Hovering a row slides it 6px right and turns its border green. */
+.brow:hover { transform: translateX(6px); border-color: rgba(63,169,140,.5); }
+/* Name in bold on its own line; category in small muted text. */
+.brow b { display: block; } .brow span.cat { font-size: .8rem; color: var(--muted); }
+/* `.tank`: the grey track of the stock bar, thin and rounded. */
+.tank { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+/* `.tank i`: the green filled part; its width is set by JavaScript and animates over 1.3 seconds. */
+.tank i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--jade)); transition: width 1.3s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+/* `.tank i::after`: a light streak that sweeps across the bar again and again (animation `flow`). */
+.tank i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-100%); animation: flow 2.8s infinite; }
+/* `.tank.low i`: the bar turns amber/orange when stock is low. */
+.tank.low i { background: linear-gradient(90deg, #a5541f, var(--amber)); }
+/* Keyframes `flow`: moves the streak from left to right. */
+@keyframes flow { to { transform: translateX(100%); } }
+/* `.qty`: monospace quantity text, aligned right. */
+.qty { font-family: var(--mono); font-size: .9rem; min-width: 90px; text-align: right; }
+
+/* ---------- chips, badges ---------- */
+/* `.badge`: small pill-shaped status label in monospace font. */
+.badge { display: inline-block; font: 700 .72rem var(--mono); letter-spacing: .06em; padding: .3em .8em; border-radius: 99px; }
+/* Green badge for OK and SAFE. */
+.badge.ok, .badge.SAFE { background: rgba(63,169,140,.18); color: #7fe0c0; }
+/* Amber badge for warnings: EXPIRING and REORDER. */
+.badge.warn, .badge.EXPIRING, .badge.REORDER { background: rgba(240,179,84,.18); color: var(--amber); }
+/* Red badge for EXPIRED. */
+.badge.bad, .badge.EXPIRED { background: rgba(231,112,79,.2); color: #ff9d82; }
+/* `.chips`: row of filter buttons that wraps. */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+/* `.chip`: a pill-shaped filter button with a muted look. */
+.chip { background: var(--card); border: 1px solid var(--line); color: var(--muted); font: 600 .85rem var(--sans); padding: .5em 1.1em; border-radius: 99px; cursor: pointer; transition: all .25s; }
+/* Hover brightens text; the selected chip (`on`) is solid amber. */
+.chip:hover { color: var(--text); } .chip.on { background: var(--amber); color: #2a1606; border-color: transparent; }
+/* `.toolbar`: row holding the medicine dropdown and the chips. */
+.toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+/* The dropdown in the toolbar is limited to 300px. */
+.toolbar select { max-width: 300px; }
+
+/* ---------- tables ---------- */
+/* `.table-card`: lets wide tables scroll sideways and adds small padding. */
+.table-card { overflow-x: auto; padding: 6px 10px; }
+/* `table`: full width, borders merged, slightly smaller text. */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+/* `th` (column headings): left-aligned, tiny uppercase monospace muted text with a line under */
+/* them. */
+th { text-align: left; font: 700 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 14px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* `td` (cells): padding and a faint line under each row; no wrapping. */
+td { padding: 12px 14px; border-bottom: 1px solid rgba(242,237,226,.06); white-space: nowrap; }
+/* Table body rows fade in one after another and have a hover transition. */
+tbody tr { animation: rise .5s both; animation-delay: calc(var(--i) * .03s); transition: background .2s; }
+/* Hovering a row lightens its background. */
+tbody tr:hover { background: rgba(255,255,255,.04); }
+/* The last row has no bottom line. */
+tr:last-child td { border-bottom: 0; }
+/* Number columns (class `num`) are right-aligned in the monospace font. */
+td.num, th.num { text-align: right; font-family: var(--mono); }
+/* `.empty`: centred muted message shown when a table has no rows. */
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+/* `.life`: the grey life-left track (120px wide, 8px high) shown inside table cells. */
+.life { width: 120px; height: 8px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+/* `.life i`: the coloured fill, green by default (width set by JavaScript). */
+.life i { display: block; height: 100%; border-radius: 99px; background: var(--jade); }
+/* The fill is amber for EXPIRING and coral for EXPIRED. */
+.life.EXPIRING i { background: var(--amber); } .life.EXPIRED i { background: var(--coral); }
+
+/* ---------- forms ---------- */
+/* `label`: small uppercase monospace muted text above each field. */
+label { display: block; font: 700 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+/* `label.check`: the prescription checkbox label is laid out in a row with normal text style. */
+label.check { display: flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; font: 500 .92rem var(--sans); color: var(--text); }
+/* Inputs and dropdowns: full width, dark translucent background, border, rounded, light text, */
+/* smooth focus transition, dark colour scheme for pickers. */
+input, select { width: 100%; background: rgba(0,0,0,.28); border: 1px solid var(--line); color: var(--text); font: 500 .95rem var(--sans); padding: .75em 1em; border-radius: 14px; outline: 0; transition: border-color .2s, box-shadow .2s; color-scheme: dark; }
+/* Checkboxes are 18px and amber. */
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--amber); }
+/* When an input is focused, its border turns amber and a soft glow appears. */
+input:focus, select:focus { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(240,179,84,.14); }
+/* Dropdown option background colour (dark teal). */
+select option { background: #12292c; }
+/* `.row`: puts a dropdown/input and a button on one line; the fields share the space. */
+.row { display: flex; gap: 10px; } .row select, .row input { flex: 1; }
+/* `.grid2`: two-column grid used for small form fields. */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+/* `.inline-form`: the "new customer" box with a dashed border, spacing and a fade-in animation. */
+.inline-form { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border: 1px dashed var(--line); border-radius: 16px; animation: viewIn .4s; }
+/* `.two`: responsive two-column layout (columns of at least 340px) for forms and cards. */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start; }
+
+/* ---------- buttons ---------- */
+/* `.btn`: base button: pill-shaped, centred content, glass background, bold text, pointer cursor, */
+/* transitions. */
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: .5em; border: 1px solid var(--line); background: var(--card2); color: var(--text); font: 700 .92rem var(--sans); padding: .8em 1.5em; border-radius: 99px; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+/* Hovering a button lifts it 2px and turns its border amber. */
+.btn:hover { transform: translateY(-2px); border-color: rgba(240,179,84,.5); }
+/* Pressing a button moves it back and shrinks it slightly (a click effect). */
+.btn:active { transform: translateY(0) scale(.98); }
+/* `.btn.primary`: amber gradient button with dark text and a glow. */
+.btn.primary { background: linear-gradient(135deg, var(--amber), var(--amber2)); color: #2a1606; border: 0; box-shadow: 0 12px 30px -12px rgba(240,179,84,.75); }
+/* `.btn.ghost` is transparent; `.btn.small` is a smaller button. */
+.btn.ghost { background: transparent; } .btn.small { padding: .5em 1.1em; font-size: .82rem; }
+/* `.btn.danger`: red-tinted button for write-off. */
+.btn.danger { background: rgba(231,112,79,.15); border-color: rgba(231,112,79,.5); color: #ffd3c6; }
+/* `.btn.wide`: full-width button with top margin. */
+.btn.wide { width: 100%; margin-top: 22px; }
+/* A disabled button is faded and cannot be clicked. */
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* ---------- dispense ---------- */
+/* `.fefo-preview`: row of batch chips that wraps. */
+.fefo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 8px; }
+/* `.fefo-chip`: one batch chip (column layout, small text, rounded box) that pops in with a */
+/* stagger. */
+.fefo-chip { display: flex; flex-direction: column; font-size: .78rem; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); animation: pop .45s both; animation-delay: calc(var(--i) * .08s); }
+/* The first chip (the batch sold first) is highlighted in amber. */
+.fefo-chip:first-child { border-color: var(--amber); background: rgba(240,179,84,.12); }
+/* Batch number in monospace; "days left" in muted small text. */
+.fefo-chip b { font-family: var(--mono); } .fefo-chip small { color: var(--muted); }
+/* The "SOLD FIRST" tag: tiny amber monospace text. */
+.fefo-chip .tag { color: var(--amber); font: 700 .65rem var(--mono); letter-spacing: .1em; }
+/* Keyframes `pop`: start slightly smaller, transparent and lower. */
+@keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } }
+/* `.cart-list`: removes bullets and padding and keeps a minimum height. */
+.cart-list { list-style: none; padding: 0; margin: 14px 0; min-height: 60px; }
+/* `.cart-list li`: one cart row with name left and price right, glass background, pop-in */
+/* animation. */
+.cart-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px; background: rgba(255,255,255,.05); border-radius: 14px; animation: pop .4s both; }
+/* The remove (x) button inside a cart row: no background, coral colour, larger. */
+.cart-list li button { background: none; border: 0; color: var(--coral); font-size: 1.2rem; cursor: pointer; }
+/* `.cart-total`: total row with a line above it. */
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); }
+/* The total amount: large serif amber number. */
+.cart-total strong { font-family: var(--serif); font-size: 1.9rem; color: var(--amber); }
+/* `.bill`: the bill card with a green border and a pop-in animation. */
+.bill { margin-top: 20px; border-color: rgba(63,169,140,.5); animation: pop .6s both; }
+/* The bill heading is green. */
+.bill h3 { color: #7fe0c0; }
+/* `.bill .grand`: the grand-total row inside the bill. */
+.bill .grand { display: flex; justify-content: space-between; padding: 16px 14px 0; font-family: var(--serif); font-size: 1.5rem; }
+
+/* ---------- reports ---------- */
+/* `.bars`: vertical list of revenue bars. */
+.bars { display: grid; gap: 12px; }
+/* `.bar`: one revenue row, a 3-column grid (name, bar, amount). */
+.bar { display: grid; grid-template-columns: 130px 1fr 90px; gap: 12px; align-items: center; font-size: .88rem; }
+/* `.bar .track`: grey track of the revenue bar. */
+.bar .track { height: 12px; background: rgba(255,255,255,.07); border-radius: 99px; overflow: hidden; }
+/* `.bar .track i`: amber fill; the width is set by JavaScript and animates over 1.2 seconds. */
+.bar .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--amber2), var(--amber)); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+/* `.tags`: row of small tags that wraps (never-sold medicines). */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Each tag is a small rounded pill. */
+.tags span { background: rgba(255,255,255,.07); padding: .35em .9em; border-radius: 99px; font-size: .85rem; }
+
+/* ---------- toasts ---------- */
+/* `#toasts`: fixed pop-up area in the bottom right corner. */
+#toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 10px; z-index: 50; }
+/* `.toast`: one pop-up message (dark box, green border, shadow, slide-in animation). */
+.toast { max-width: 380px; padding: 14px 18px; border-radius: 16px; background: #12292c; border: 1px solid var(--jade); box-shadow: 0 18px 40px -15px #000; animation: toastIn .4s cubic-bezier(.2,1.2,.4,1); }
+/* An error toast has a coral border. */
+.toast.err { border-color: var(--coral); }
+/* `.toast.out`: the fade-out and slide-away state before removal. */
+.toast.out { opacity: 0; transform: translateX(30px); transition: all .35s; }
+/* Keyframes `toastIn`: the toast slides in from the right. */
+@keyframes toastIn { from { opacity: 0; transform: translateX(40px) scale(.95); } }
+
+/* Media query: rules for screens up to 780px wide (phones). */
+@media (max-width: 780px) {
+  /* On small screens the top bar becomes a stacked, less round box. */
+  .topbar { border-radius: 24px; flex-direction: column; align-items: stretch; top: 8px; }
+  /* Stock board rows use 2 columns and the bar moves to its own full-width line. */
+  .brow { grid-template-columns: 1fr auto; } .brow .tank { grid-column: 1 / -1; order: 3; }
+  /* Revenue bar rows use narrower columns. */
+  .bar { grid-template-columns: 90px 1fr 70px; }
+}
+/* Accessibility: if the user asked their system to reduce motion, all animations and transitions */
+/* are switched off. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

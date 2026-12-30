@@ -1,0 +1,4 @@
+<%-- Footer shared by the JSP pages. The year is worked out on the server. --%>
+<%-- Footer text. < %= java.time.Year.now() % > is a JSP expression: Java prints the current year --%>
+<%-- (built-in class java.time.Year from the JDK) into the HTML. --%>
+<footer class="foot">Pharmacy FEFO &middot; Advanced Java project &middot; Servlets + JDBC + JSP &middot; <%= java.time.Year.now() %></footer>
